@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: public
+    schema: public
+    tables:
+      - name: features
+      - name: stores
+      - name: train
+      - name: test
+
+models:
+  - name: stg_features
+    description: "Staged features typed & parsed"
+  - name: stg_stores
+    description: "Staged stores"
+  - name: stg_train
+    description: "Staged train sales"
+  - name: stg_test
+    description: "Staged test set"
+
+
+models:
+  - name: dim_store
+    columns:
+      - name: store
+        tests: [not_null, unique]
+      - name: store_key
+        tests: [not_null, unique]
+
+  - name: dim_dept
+    columns:
+      - name: dept
+        tests: [not_null, unique]
+
+  - name: fact_sales
+    columns:
+      - name: id
+        tests: [unique, not_null]
+      - name: weekly_sales
+        tests: [not_null]
